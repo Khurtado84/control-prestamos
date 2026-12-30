@@ -1,15 +1,12 @@
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
 
-export default function LoginScreen() {
+function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
 
-  async function handleLogin(e) {
+  async function login(e) {
     e.preventDefault();
-
-    setLoading(true);
 
     const { error } = await supabase.auth.signInWithPassword({
       email,
@@ -19,35 +16,47 @@ export default function LoginScreen() {
     if (error) {
       alert(error.message);
     }
-
-    setLoading(false);
   }
 
   return (
-    <div className="login-screen">
-      <div className="login-card">
-        <h1>Control Préstamos</h1>
+    <div className="app-shell login-shell">
+      <div className="login-content">
+        <div className="login-card">
+          <h1>Control Préstamos</h1>
+          <p>Ingresa tu correo y contraseña.</p>
 
-        <form onSubmit={handleLogin}>
-          <input
-            type="email"
-            placeholder="Correo"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+          <form onSubmit={login}>
+            <input
+              type="email"
+              placeholder="Correo electrónico"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
 
-          <input
-            type="password"
-            placeholder="Contraseña"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
+            <input
+              type="password"
+              placeholder="Contraseña"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
 
-          <button type="submit">
-            {loading ? "Ingresando..." : "Ingresar"}
-          </button>
-        </form>
+            <button className="btn" type="submit">
+              Ingresar
+            </button>
+          </form>
+
+          <small>Ing. Luis Carlos Hurtado Castañeda</small>
+        </div>
       </div>
+
+      <footer className="footer">
+        <div className="footer-container">
+          <p>© {new Date().getFullYear()} ING. Luis Carlos Hurtado</p>
+          <p className="footer-sub">Sistema de control de préstamos</p>
+        </div>
+      </footer>
     </div>
   );
 }
+
+export default LoginScreen;

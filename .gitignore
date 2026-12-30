@@ -7,10 +7,17 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+src_respaldo/
+src_corregido/
+INFORMACION PERSONAL.txt
+*.zip
+*.rar
+
 
 # Editor directories and files
 .vscode/*

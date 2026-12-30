@@ -41,23 +41,24 @@ body {
 
 .header h1 {
   margin: 0;
-  color: rgb(240, 233, 233);
+  color: white;
   font-size: clamp(1.6rem, 3vw, 2.4rem);
 }
 
+.header-actions,
 .creator-box {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
 }
 
 .logo-header {
-  width: 72px;
-  height: 72px;
+  width: 42px;
+  height: 42px;
   border-radius: 14px;
   object-fit: cover;
-  background: rgb(216, 192, 192);
-  padding: 2px;
+  background: white;
+  padding: 4px;
 }
 
 .summary-grid {
@@ -71,10 +72,16 @@ body {
 }
 
 .card {
-  background: rgba(252, 249, 249, 0.28);
+  background: rgba(255, 255, 255, 0.28);
   border-radius: 18px;
   padding: 18px;
   overflow: hidden;
+}
+
+.card h2,
+.card p,
+.card label {
+  color: #f8fafc;
 }
 
 .summary-card {
@@ -84,13 +91,13 @@ body {
 .summary-card span {
   display: block;
   margin-bottom: 8px;
-  color: #3d3b3b;
+  color: #f8fafc;
   font-size: 0.95rem;
 }
 
 .summary-card strong {
   font-size: clamp(1.1rem, 2vw, 1.8rem);
-  color: #12213d;
+  color: white;
 }
 
 .tabs-bar {
@@ -113,7 +120,7 @@ body {
 }
 
 .tab-btn.active {
-  background: #033cf5;
+  background: #1f2937;
   color: white;
 }
 
@@ -135,14 +142,9 @@ body {
   grid-template-columns: 1fr;
 }
 
-.max-420 {
-  max-width: 420px;
-}
-
 label {
   display: block;
   margin-bottom: 6px;
-  color: #000000;
   font-weight: 700;
 }
 
@@ -161,16 +163,17 @@ button {
 
 input,
 select {
-  background: #1d72da;
+  background: #f5f7fb;
+  color: #111827;
 }
 
 input:disabled {
-  background: #1d72da;
-  color: #f1f3f5;
+  background: #e8edf7;
+  color: #5f6b7a;
 }
 
 .btn {
-  background: #0950e7;
+  background: #2563eb;
   color: white;
   border: none;
   font-weight: 700;
@@ -211,7 +214,7 @@ input:disabled {
 }
 
 .mini-box {
-  background: #1d72da;
+  background: #eef2f7;
   border-radius: 14px;
   padding: 16px;
   text-align: center;
@@ -219,12 +222,12 @@ input:disabled {
 
 .mini-box span {
   display: block;
-  color: #eeeff3;
+  color: #6b7280;
   margin-bottom: 8px;
 }
 
 .mini-box strong {
-  color: #e4e6eb;
+  color: #111827;
   font-size: 1.4rem;
 }
 
@@ -243,13 +246,13 @@ table {
 th,
 td {
   padding: 12px 10px;
-  text-align: white;
+  text-align: left;
   border-bottom: 1px solid rgba(255, 255, 255, 0.65);
   color: #12213d;
 }
 
 th {
-  background: #1d72da;
+  background: #f0f2f5;
   font-weight: 700;
 }
 
@@ -282,9 +285,13 @@ th {
 }
 
 .selected-client-box {
-  background: #1d72da;
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 14px;
   padding: 14px;
+}
+
+.selected-client-box p {
+  color: white;
 }
 
 .status {
@@ -293,14 +300,14 @@ th {
   justify-content: center;
   padding: 8px 12px;
   border-radius: 999px;
-  background: #1d72da;
+  background: #e5e7eb;
   font-weight: 700;
   font-size: 0.9rem;
   white-space: nowrap;
 }
 
 .status.ok {
-  background: #1d72da;
+  background: #f0fdf4;
   color: #166534;
 }
 
@@ -310,7 +317,7 @@ th {
 }
 
 .status.warn {
-  background: #1d72da;
+  background: #fffbeb;
   color: #b45309;
 }
 
@@ -323,7 +330,7 @@ th {
   font-size: 1.3rem;
   font-weight: 700;
   list-style: none;
-  color: rgb(255, 255, 255);
+  color: white;
 }
 
 .collapsible-summary::-webkit-details-marker {
@@ -334,17 +341,8 @@ th {
   margin-top: 16px;
 }
 
-.client-status-box input {
-  background: #1d72da;
-  font-weight: bold;
-}
-
-.new-client-btn-box .btn.small {
-  width: 100%;
-}
-
 .muted {
-  color: #f5f2f2;
+  color: #f8fafc;
 }
 
 .login-shell {
@@ -378,7 +376,7 @@ th {
 
 .login-card p,
 .login-card small {
-  color: #00050e;
+  color: #e5e7eb;
 }
 
 .login-card input {
@@ -408,8 +406,6 @@ th {
   color: #9ca3af;
   font-size: 0.92rem;
 }
-
-/* ====== RESPONSIVE ====== */
 
 @media (max-width: 1400px) {
   .summary-grid-6 {
@@ -470,11 +466,6 @@ th {
     flex-direction: column;
     text-align: center;
   }
-
-  .logo-header {
-    width: 42px;
-    height: 42px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -484,11 +475,6 @@ th {
 
   .card {
     padding: 14px;
-  }
-
-  .header {
-    flex-direction: row;
-    align-items: center;
   }
 
   .header h1 {
@@ -503,11 +489,5 @@ th {
   td {
     padding: 10px 8px;
     font-size: 0.92rem;
-  }
-
-  .btn,
-  input,
-  select {
-    font-size: 0.95rem;
   }
 }
