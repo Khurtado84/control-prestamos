@@ -6,6 +6,7 @@ function Header() {
     <header className="header">
       <div>
         <h1>Control Préstamos</h1>
+        <p className="header-subtitle">Gestión de cartera</p>
       </div>
 
       <div className="header-actions">

@@ -16,6 +16,14 @@ function PaymentPanel({ selectedLoan, frecuencias, money, formatDate, payment, s
 
           <div className="form-grid single-gap">
             <div>
+              <label>Modalidad</label>
+              <select value={payment.tipo || "cuota"} onChange={e => setPayment(prev => ({...prev, tipo:e.target.value, cuotaId:"", valor:""}))}>
+                <option value="cuota">Pago o abono a cuota</option>
+                {selectedLoan.frecuencia === "solo_intereses" && <option value="capital">Abono directo a capital</option>}
+              </select>
+            </div>
+            {payment.tipo === "capital" && <p>Reduce intereses de cuotas futuras no pagadas. No modifica intereses causados.</p>}
+            {payment.tipo !== "capital" && <div>
               <label>Cuota</label>
               <select
                 value={payment.cuotaId}
@@ -30,7 +38,7 @@ function PaymentPanel({ selectedLoan, frecuencias, money, formatDate, payment, s
                     </option>
                   ))}
               </select>
-            </div>
+            </div>}
 
             <div>
               <label>Valor pagado o abono</label>

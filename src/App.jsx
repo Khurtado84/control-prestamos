@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, useRef } from "react";
 import { supabase } from "./lib/supabase";
 import "./App.css";
 
+import SettingsPanel from "./components/SettingsPanel";
 import Header from "./components/Header";
 import TabsBar from "./components/TabsBar";
 import SummaryCards from "./components/SummaryCards";
@@ -179,6 +180,8 @@ function App() {
     return loans.find((loan) => loan.id === selectedLoanId) || filteredLoans[0] || null;
   }, [loans, selectedLoanId, filteredLoans]);
 
+  useEffect(() => { setPayment({ cuotaId: "", valor: "", fechaPago: todayISO() }); }, [selectedLoan?.id]);
+
   const selectedClientLoans = useMemo(() => {
     if (!selectedClientDocumento) return [];
     return loans
@@ -347,17 +350,26 @@ function App() {
     if (busy.current) return;
     busy.current = true;
     try {
-    if (!selectedLoan || !payment.cuotaId || !payment.valor || !payment.fechaPago) {
+    if (!selectedLoan || (payment.tipo !== "capital" && !payment.cuotaId) || !payment.valor || !payment.fechaPago) {
       alert("Selecciona una cuota, valor y fecha del pago.");
       return;
     }
 
     const valor = Number(payment.valor || 0);
-    if (valor <= 0) {
+    if (!Number.isFinite(valor) || valor <= 0) {
       alert("El valor del pago debe ser mayor que cero.");
       return;
     }
 
+    if (payment.tipo === "capital") {
+      if (!window.confirm("¿Confirmar abono directo a capital?")) return;
+      const { error } = await supabase.rpc("cp_capital", {lid: selectedLoan.id, amount: valor, paid_on: payment.fechaPago});
+      if (error) throw error;
+      await loadSupabaseData();
+      setPayment({ cuotaId: "", valor: "", fechaPago: todayISO() });
+      alert("Abono a capital registrado.");
+      return;
+    }
     const cuotaObjetivo = selectedLoan.cuotas.find((c) => c.id === payment.cuotaId);
     if (!cuotaObjetivo) return;
 
@@ -564,7 +576,7 @@ function App() {
     <div className="app-shell">
       <div className="container">
         <Header />
-        <button className="btn small" onClick={() => loadSupabaseData()}>Actualizar datos</button>
+        <div className="dashboard-heading"><div><h2>Resumen financiero</h2><p>Indicadores de tu cartera de préstamos</p></div><button className="btn small" onClick={() => loadSupabaseData()}>Actualizar datos</button></div>
 
         <SummaryCards summary={summary} money={money} />
 
@@ -649,6 +661,8 @@ function App() {
             />
           </>
         )}
+
+        {activeTab === "configuracion" && <SettingsPanel session={session} />}
 
         {activeTab === "reportes" && (
           <ReportsPanel

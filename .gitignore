@@ -38,3 +38,16 @@ src_corregido/
 .env
 .env.*
 !.env.example
+
+
+
+# Copias de seguridad
+src_respaldo/
+src_anterior/
+src_v1_funcional/
+src_v2_1_funcional/
+
+# Información confidencial
+.env
+.env.*
+INFORMACION PERSONAL.txt

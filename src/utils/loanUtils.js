@@ -247,7 +247,7 @@ export function recalculateLoan(loan) {
 
   let estado = "Activo";
 
-  if (!isSoloIntereses && saldoPendiente <= 0) {
+  if (saldoPendiente <= 0) {
     estado = "Finalizado";
   } else if (vencidas > 0) {
     estado = "En mora";

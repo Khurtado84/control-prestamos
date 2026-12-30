@@ -10,6 +10,7 @@ function TabsBar({ activeTab, setActiveTab }) {
       <button className={`tab-btn ${activeTab === "reportes" ? "active" : ""}`} onClick={() => setActiveTab("reportes")}>
         Reportes
       </button>
+      <button className={`tab-btn ${activeTab === "configuracion" ? "active" : ""}`} onClick={() => setActiveTab("configuracion")}>Configuración</button>
     </section>
   );
 }
