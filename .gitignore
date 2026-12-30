@@ -30,3 +30,11 @@ INFORMACION PERSONAL.txt
 *.sln
 *.sw?
 .env.local
+
+INFORMACION PERSONAL.txt
+src_anterior/
+src_respaldo/
+src_corregido/
+.env
+.env.*
+!.env.example
